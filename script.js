@@ -93,14 +93,16 @@
     const avatarEl = document.getElementById('avatar-img');
     if (avatarEl) {
         const rect = avatarEl.getBoundingClientRect();
-        if (rect.width > 0) {
+        if (rect.width > 0 && rect.height > 0) {
             epicenterX = rect.left + rect.width / 2;
             epicenterY = rect.top + rect.height / 2;
         } else {
             if (W > 900) {
-                epicenterX = W * 0.2;
+                epicenterX = W * 0.225;
+                epicenterY = H / 2;
             } else {
-                epicenterY = H - (H * 0.225);
+                epicenterX = W / 2;
+                epicenterY = H * 0.19;
             }
         }
     }
