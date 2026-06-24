@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light only">
     <title>Aastik Sharma</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
@@ -25,8 +26,21 @@
                 Aastik Sharma<span class="cursor"></span>
             </div>
 
+            <!-- Download CV - uncomment when ready to push
+            <div class="download-cv-wrapper">
+                <a href="#" id="download-cv-btn" class="btn btn-cv">Download CV</a>
+            </div>
+            -->
+
             <div class="socials">
-                <a href="https://linkedin.com/in/aastiksharma07" target="_blank" rel="noopener" class="icon-link"
+                <a href="mailto:hello@aastikz.me" class="icon-link" aria-label="Mail">
+                    <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </a>
+                <a href="https://in.linkedin.com/in/aastiksharma07" target="_blank" rel="noopener" class="icon-link"
                     aria-label="LinkedIn">
                     <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -42,13 +56,6 @@
                         <polygon
                             points="14.439 10.374 22 2 19.5 2 13.064 9.077 7.771 2 2 2 10.334 13.195 2 22 4.5 22 11.616 14.174 17.5 22 23.279 22">
                         </polygon>
-                    </svg>
-                </a>
-                <a href="mailto:hello@aastikz.me" class="icon-link" aria-label="Mail">
-                    <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                        <polyline points="22,6 12,13 2,6"></polyline>
                     </svg>
                 </a>
                 <a href="https://github.com/aastiksharma07" target="_blank" rel="noopener" class="icon-link"
@@ -67,33 +74,49 @@
                     <h2 class="section-heading">Education</h2>
 
                 </div>
-                <div class="edu-slider">
-                    <div class="edu-badge">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/a/a5/University_of_Rajasthan_logo.png"
-                            alt="University of Rajasthan" class="edu-logo">
-                        <div class="edu-info">
-                            <strong>University of Rajasthan</strong>
-                            <span>Bachelor of Computer Application (BCA)</span>
-                            <span class="edu-date">August 2024 - May 2027</span>
+                <div class="edu-slider-wrapper">
+                    <div class="edu-slider">
+                        <div class="edu-badge">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/a/a5/University_of_Rajasthan_logo.png"
+                                alt="University of Rajasthan" class="edu-logo">
+                            <div class="edu-info">
+                                <strong>University of Rajasthan</strong>
+                                <span>Bachelor of Computer Application (BCA)</span>
+                                <span class="edu-date">August 2024 - May 2027</span>
+                            </div>
+                        </div>
+                        <div class="edu-badge active">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d3/BITS_Pilani-Logo.svg/1280px-BITS_Pilani-Logo.svg.png"
+                                alt="BITS Pilani" class="edu-logo">
+                            <div class="edu-info">
+                                <strong>BITS Pilani</strong>
+                                <span>BSc Computer Science</span>
+                                <span class="edu-date">September 2025 - 2028</span>
+                            </div>
+                        </div>
+                        <div class="edu-badge">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/a/a6/CISCE_logo.png" alt="CISCE"
+                                class="edu-logo">
+                            <div class="edu-info">
+                                <strong>ISC (12th)</strong>
+                                <span>CISCE Board</span>
+                                <span class="edu-date">May 2024</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="edu-badge active">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d3/BITS_Pilani-Logo.svg/1280px-BITS_Pilani-Logo.svg.png"
-                            alt="BITS Pilani" class="edu-logo">
-                        <div class="edu-info">
-                            <strong>BITS Pilani</strong>
-                            <span>BSc Computer Science</span>
-                            <span class="edu-date">September 2025 - 2028</span>
-                        </div>
-                    </div>
-                    <div class="edu-badge">
-                        <img src="https://upload.wikimedia.org/wikipedia/en/a/a6/CISCE_logo.png" alt="CISCE"
-                            class="edu-logo">
-                        <div class="edu-info">
-                            <strong>ISC (12th)</strong>
-                            <span>CISCE Board</span>
-                            <span class="edu-date">May 2024</span>
-                        </div>
+                    <div class="edu-nav-arrows">
+                        <button class="edu-arrow-btn" id="edu-arrow-up" aria-label="Previous education">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="18 15 12 9 6 15"></polyline>
+                            </svg>
+                        </button>
+                        <button class="edu-arrow-btn" id="edu-arrow-down" aria-label="Next education">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -105,7 +128,7 @@
                         <strong>Neo Page</strong>
                         <span class="badge">Browser Extension</span>
                     </div>
-                    <p>A minimal new tab page extension.</p>
+                    <p>A minimal, distraction-free new tab page browser extension.</p>
                     <a href="https://neopage.aastikz.me" target="_blank" rel="noopener" class="btn">Check it out</a>
                 </div>
             </div>

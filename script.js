@@ -258,5 +258,171 @@ document.addEventListener('DOMContentLoaded', () => {
         onMove(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
     eduSlider.addEventListener('touchend', () => onEnd());
+
+    // Arrow button navigation
+    const arrowUp = document.getElementById('edu-arrow-up');
+    const arrowDown = document.getElementById('edu-arrow-down');
+
+    if (arrowUp) {
+        arrowUp.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + eduSlides.length) % eduSlides.length;
+            showSlide(currentSlide);
+        });
+    }
+
+    if (arrowDown) {
+        arrowDown.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % eduSlides.length;
+            showSlide(currentSlide);
+        });
+    }
 });
 
+// CV Download
+document.addEventListener('DOMContentLoaded', () => {
+    const cvBtn = document.getElementById('download-cv-btn');
+    if (!cvBtn) return;
+
+    cvBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        generateCV();
+    });
+
+    function generateCV() {
+        const cvHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aastik Sharma - CV</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Georgia', 'Times New Roman', serif;
+        color: #1a1a1a;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 50px;
+        line-height: 1.6;
+    }
+    h1 {
+        font-size: 28px;
+        letter-spacing: -0.02em;
+        margin-bottom: 6px;
+    }
+    .contact {
+        font-size: 13px;
+        color: #555;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1.5px solid #1a1a1a;
+    }
+    .contact a { color: #555; text-decoration: none; }
+    .contact span { margin: 0 8px; color: #ccc; }
+    h2 {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #1a1a1a;
+        margin-top: 24px;
+        margin-bottom: 12px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid #ddd;
+    }
+    .edu-item, .project-item {
+        margin-bottom: 14px;
+    }
+    .edu-item strong, .project-item strong {
+        font-size: 15px;
+        display: block;
+    }
+    .edu-item .degree, .project-item .desc {
+        font-size: 14px;
+        color: #444;
+    }
+    .edu-item .date {
+        font-size: 12px;
+        color: #888;
+    }
+    .project-item .badge {
+        display: inline-block;
+        font-size: 11px;
+        color: #666;
+        border: 1px solid #ccc;
+        padding: 1px 6px;
+        border-radius: 3px;
+        margin-left: 6px;
+        vertical-align: middle;
+    }
+    .project-item a {
+        font-size: 13px;
+        color: #333;
+    }
+    .links a {
+        color: #555;
+        text-decoration: none;
+        font-size: 13px;
+    }
+    .links a + a { margin-left: 16px; }
+    @media print {
+        body { padding: 20px 30px; }
+    }
+</style>
+</head>
+<body>
+    <h1>Aastik Sharma</h1>
+    <div class="contact">
+        <a href="mailto:hello@aastikz.me">hello@aastikz.me</a>
+        <span>|</span>
+        <a href="https://linkedin.com/in/aastiksharma07">LinkedIn</a>
+        <span>|</span>
+        <a href="https://github.com/aastiksharma07">GitHub</a>
+        <span>|</span>
+        <a href="https://x.com/aastiksharma07">X (Twitter)</a>
+    </div>
+
+    <h2>Education</h2>
+    <div class="edu-item">
+        <strong>BITS Pilani</strong>
+        <span class="degree">BSc Computer Science</span>
+        <span class="date">September 2025 - 2028</span>
+    </div>
+    <div class="edu-item">
+        <strong>University of Rajasthan</strong>
+        <span class="degree">Bachelor of Computer Application (BCA)</span>
+        <span class="date">August 2024 - May 2027</span>
+    </div>
+    <div class="edu-item">
+        <strong>ISC (12th) — CISCE Board</strong>
+        <span class="date">May 2024</span>
+    </div>
+
+    <h2>Projects</h2>
+    <div class="project-item">
+        <strong>Neo Page <span class="badge">Browser Extension</span></strong>
+        <span class="desc">A minimal new tab page extension.</span>
+        <a href="https://neopage.aastikz.me">neopage.aastikz.me</a>
+    </div>
+</body>
+</html>`;
+
+        const printWindow = window.open('', '_blank');
+        if (printWindow) {
+            printWindow.document.write(cvHTML);
+            printWindow.document.close();
+            // Give the page time to render before triggering print
+            printWindow.onload = () => {
+                setTimeout(() => {
+                    printWindow.print();
+                }, 300);
+            };
+        }
+    }
+});
+
+// Disable right-click, copy, cut, paste, and drag
+document.addEventListener('contextmenu', (e) => e.preventDefault());
+document.addEventListener('copy', (e) => e.preventDefault());
+document.addEventListener('cut', (e) => e.preventDefault());
+document.addEventListener('paste', (e) => e.preventDefault());
+document.addEventListener('dragstart', (e) => e.preventDefault());
