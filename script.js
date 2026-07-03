@@ -160,122 +160,130 @@
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
-    const eduSlider = document.querySelector('.edu-slider');
-    const eduSlides = document.querySelectorAll('.edu-badge');
-    let currentSlide = 0;
+    // Generic stacked card slider factory
+    function initSlider(sliderSelector, badgeSelector, upBtnId, downBtnId) {
+        const slider = document.querySelector(sliderSelector);
+        const slides = document.querySelectorAll(badgeSelector);
+        let currentSlide = 0;
 
-    if (!eduSlider || eduSlides.length === 0) return;
+        if (!slider || slides.length === 0) return;
 
-    function showSlide(index) {
-        const length = eduSlides.length;
-        eduSlides.forEach((slide, i) => {
-            slide.classList.remove('active', 'stack-1', 'stack-2');
-            if (i === index) {
-                slide.classList.add('active');
-            } else if (i === (index + 1) % length) {
-                slide.classList.add('stack-1');
-            } else if (i === (index + 2) % length) {
-                slide.classList.add('stack-2');
-            }
-        });
-    }
-
-    showSlide(currentSlide);
-
-    eduSlides.forEach((slide, i) => {
-        slide.addEventListener('click', () => {
-            if (didDrag) { didDrag = false; return; }
-            if (slide.classList.contains('active')) return;
-            currentSlide = i;
-            showSlide(currentSlide);
-        });
-    });
-
-    let didDrag = false;
-    const DRAG_THRESHOLD = 40;
-    let isDragging = false;
-    let startX = 0;
-    let startY = 0;
-    let deltaX = 0;
-    let deltaY = 0;
-
-    function onStart(x, y) {
-        isDragging = true;
-        startX = x;
-        startY = y;
-        deltaX = 0;
-        deltaY = 0;
-        eduSlider.classList.add('dragging');
-    }
-
-    function onMove(x, y) {
-        if (!isDragging) return;
-        deltaX = x - startX;
-        deltaY = y - startY;
-    }
-
-    function onEnd() {
-        if (!isDragging) return;
-        isDragging = false;
-        eduSlider.classList.remove('dragging');
-
-        const absDX = Math.abs(deltaX);
-        const absDY = Math.abs(deltaY);
-        const dominant = Math.max(absDX, absDY);
-
-        if (dominant >= DRAG_THRESHOLD) {
-            if (absDX >= absDY) {
-                if (deltaX < 0) {
-                    currentSlide = (currentSlide + 1) % eduSlides.length;
-                } else {
-                    currentSlide = (currentSlide - 1 + eduSlides.length) % eduSlides.length;
+        function showSlide(index) {
+            const length = slides.length;
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active', 'stack-1', 'stack-2');
+                if (i === index) {
+                    slide.classList.add('active');
+                } else if (i === (index + 1) % length) {
+                    slide.classList.add('stack-1');
+                } else if (i === (index + 2) % length) {
+                    slide.classList.add('stack-2');
                 }
-            } else {
-                if (deltaY < 0) {
-                    currentSlide = (currentSlide + 1) % eduSlides.length;
-                } else {
-                    currentSlide = (currentSlide - 1 + eduSlides.length) % eduSlides.length;
-                }
-            }
-            showSlide(currentSlide);
-            didDrag = true;
+            });
         }
-        deltaX = 0;
-        deltaY = 0;
-    }
 
-    eduSlider.addEventListener('mousedown', (e) => {
-        e.preventDefault();
-        onStart(e.clientX, e.clientY);
-    });
-    window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
-    window.addEventListener('mouseup', () => onEnd());
+        showSlide(currentSlide);
 
-    eduSlider.addEventListener('touchstart', (e) => {
-        onStart(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
-    eduSlider.addEventListener('touchmove', (e) => {
-        onMove(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
-    eduSlider.addEventListener('touchend', () => onEnd());
-
-    // Arrow button navigation
-    const arrowUp = document.getElementById('edu-arrow-up');
-    const arrowDown = document.getElementById('edu-arrow-down');
-
-    if (arrowUp) {
-        arrowUp.addEventListener('click', () => {
-            currentSlide = (currentSlide - 1 + eduSlides.length) % eduSlides.length;
-            showSlide(currentSlide);
+        slides.forEach((slide, i) => {
+            slide.addEventListener('click', () => {
+                if (didDrag) { didDrag = false; return; }
+                if (slide.classList.contains('active')) return;
+                currentSlide = i;
+                showSlide(currentSlide);
+            });
         });
+
+        let didDrag = false;
+        const DRAG_THRESHOLD = 40;
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let deltaX = 0;
+        let deltaY = 0;
+
+        function onStart(x, y) {
+            isDragging = true;
+            startX = x;
+            startY = y;
+            deltaX = 0;
+            deltaY = 0;
+            slider.classList.add('dragging');
+        }
+
+        function onMove(x, y) {
+            if (!isDragging) return;
+            deltaX = x - startX;
+            deltaY = y - startY;
+        }
+
+        function onEnd() {
+            if (!isDragging) return;
+            isDragging = false;
+            slider.classList.remove('dragging');
+
+            const absDX = Math.abs(deltaX);
+            const absDY = Math.abs(deltaY);
+            const dominant = Math.max(absDX, absDY);
+
+            if (dominant >= DRAG_THRESHOLD) {
+                if (absDX >= absDY) {
+                    if (deltaX < 0) {
+                        currentSlide = (currentSlide + 1) % slides.length;
+                    } else {
+                        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                    }
+                } else {
+                    if (deltaY < 0) {
+                        currentSlide = (currentSlide + 1) % slides.length;
+                    } else {
+                        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                    }
+                }
+                showSlide(currentSlide);
+                didDrag = true;
+            }
+            deltaX = 0;
+            deltaY = 0;
+        }
+
+        slider.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            onStart(e.clientX, e.clientY);
+        });
+        window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+        window.addEventListener('mouseup', () => onEnd());
+
+        slider.addEventListener('touchstart', (e) => {
+            onStart(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        slider.addEventListener('touchmove', (e) => {
+            onMove(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        slider.addEventListener('touchend', () => onEnd());
+
+        // Arrow button navigation
+        const arrowUp = document.getElementById(upBtnId);
+        const arrowDown = document.getElementById(downBtnId);
+
+        if (arrowUp) {
+            arrowUp.addEventListener('click', () => {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(currentSlide);
+            });
+        }
+
+        if (arrowDown) {
+            arrowDown.addEventListener('click', () => {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            });
+        }
     }
 
-    if (arrowDown) {
-        arrowDown.addEventListener('click', () => {
-            currentSlide = (currentSlide + 1) % eduSlides.length;
-            showSlide(currentSlide);
-        });
-    }
+    // Initialize all three sliders
+    initSlider('.edu-slider', '.edu-badge', 'edu-arrow-up', 'edu-arrow-down');
+    initSlider('.exp-slider', '.exp-badge', 'exp-arrow-up', 'exp-arrow-down');
+    initSlider('.proj-slider', '.proj-badge', 'proj-arrow-up', 'proj-arrow-down');
 });
 
 // CV Download
@@ -329,22 +337,26 @@ document.addEventListener('DOMContentLoaded', () => {
         padding-bottom: 4px;
         border-bottom: 1px solid #ddd;
     }
-    .edu-item, .project-item {
+    .item {
         margin-bottom: 14px;
     }
-    .edu-item strong, .project-item strong {
+    .item strong {
         font-size: 15px;
         display: block;
     }
-    .edu-item .degree, .project-item .desc {
+    .item .sub {
         font-size: 14px;
         color: #444;
     }
-    .edu-item .date {
+    .item .location {
+        font-size: 13px;
+        color: #666;
+    }
+    .item .date {
         font-size: 12px;
         color: #888;
     }
-    .project-item .badge {
+    .item .badge {
         display: inline-block;
         font-size: 11px;
         color: #666;
@@ -354,16 +366,10 @@ document.addEventListener('DOMContentLoaded', () => {
         margin-left: 6px;
         vertical-align: middle;
     }
-    .project-item a {
+    .item a {
         font-size: 13px;
         color: #333;
     }
-    .links a {
-        color: #555;
-        text-decoration: none;
-        font-size: 13px;
-    }
-    .links a + a { margin-left: 16px; }
     @media print {
         body { padding: 20px 30px; }
     }
@@ -381,27 +387,46 @@ document.addEventListener('DOMContentLoaded', () => {
         <a href="https://x.com/aastiksharma07">X (Twitter)</a>
     </div>
 
+    <h2>Experience</h2>
+    <div class="item">
+        <strong>Trackier</strong>
+        <span class="sub">Intern</span>
+        <span class="location">Noida, India · Remote</span>
+        <span class="date">Oct 2025 - Present</span>
+    </div>
+    <div class="item">
+        <strong>EmergentX Labs</strong>
+        <span class="sub">Intern</span>
+        <span class="location">Hong Kong · Remote</span>
+        <span class="date">Feb 2025 - May 2025</span>
+    </div>
+
     <h2>Education</h2>
-    <div class="edu-item">
+    <div class="item">
         <strong>BITS Pilani</strong>
-        <span class="degree">BSc Computer Science</span>
+        <span class="sub">BSc Computer Science</span>
         <span class="date">September 2025 - 2028</span>
     </div>
-    <div class="edu-item">
+    <div class="item">
         <strong>University of Rajasthan</strong>
-        <span class="degree">Bachelor of Computer Application (BCA)</span>
+        <span class="sub">Bachelor of Computer Application (BCA)</span>
         <span class="date">August 2024 - May 2027</span>
     </div>
-    <div class="edu-item">
+    <div class="item">
         <strong>ISC (12th) — CISCE Board</strong>
         <span class="date">May 2024</span>
     </div>
 
     <h2>Projects</h2>
-    <div class="project-item">
+    <div class="item">
         <strong>Neo Page <span class="badge">Browser Extension</span></strong>
-        <span class="desc">A minimal new tab page extension.</span>
+        <span class="sub">A minimal, distraction-free new tab page browser extension.</span>
         <a href="https://neopage.aastikz.me">neopage.aastikz.me</a>
+    </div>
+    <div class="item">
+        <strong>Techish Blog <span class="badge">Web</span></strong>
+        <span class="sub">A tech news blog page.</span>
+        <a href="https://techish.aastikz.me">techish.aastikz.me</a>
     </div>
 </body>
 </html>`;
