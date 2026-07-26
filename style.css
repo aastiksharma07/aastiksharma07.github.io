@@ -463,6 +463,9 @@ body {
 .proj-badge {
     grid-column: 1;
     grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
     padding: 0.8rem;
     border: 1px solid #ddd;
     border-radius: 12px;
@@ -473,6 +476,16 @@ body {
     pointer-events: none;
     z-index: 0;
     transform: translateY(16px) scale(0.85);
+}
+
+.proj-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 8px;
+    flex-shrink: 0;
+    margin: -6px;
+    align-self: flex-start;
 }
 
 .proj-badge.active {
@@ -571,20 +584,24 @@ body {
     transform: translateX(0);
 }
 
-/* Download CV button */
-.download-cv-wrapper {
-    margin-bottom: 1rem;
-}
-
+/* Resume button — inline with social icons */
 .btn-cv {
-    font-size: 0.85rem;
-    padding: 0.5rem 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 0.4rem 1rem;
     cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    line-height: 1;
+    height: 36px;
+    box-sizing: border-box;
 }
 
 .btn-cv svg {
-    margin-right: 0.4rem;
-    vertical-align: middle;
+    flex-shrink: 0;
 }
 
 .icon-link {
@@ -739,6 +756,11 @@ footer {
         width: 36px;
         height: 36px;
     }
+    .proj-logo {
+        width: 46px;
+        height: 46px;
+        margin: -5px;
+    }
     .exp-info strong, .edu-info strong, .project-header strong {
         font-size: 0.95rem;
     }
@@ -803,6 +825,11 @@ footer {
     .exp-logo, .edu-logo {
         width: 52px;
         height: 52px;
+    }
+    .proj-logo {
+        width: 64px;
+        height: 64px;
+        margin: -6px;
     }
     .edu-info strong, .exp-info strong {
         font-size: 1.15rem;
@@ -873,6 +900,11 @@ footer {
     .exp-logo, .edu-logo {
         width: 46px;
         height: 46px;
+    }
+    .proj-logo {
+        width: 58px;
+        height: 58px;
+        margin: -6px;
     }
     .edu-info strong, .exp-info strong {
         font-size: 1.1rem;
@@ -1004,6 +1036,11 @@ footer {
         width: 38px;
         height: 38px;
     }
+    .proj-logo {
+        width: 48px;
+        height: 48px;
+        margin: -5px;
+    }
     .edu-info strong, .exp-info strong {
         font-size: 1rem;
     }
@@ -1029,8 +1066,10 @@ footer {
         padding: 0.45rem 0.9rem;
         font-size: 0.85rem;
     }
-    .download-cv-wrapper {
-        margin-bottom: 0.6rem;
+    .btn-cv {
+        height: 32px;
+        font-size: 0.75rem;
+        padding: 0.35rem 0.8rem;
     }
     footer {
         position: fixed;
@@ -1110,12 +1149,15 @@ footer {
         margin-bottom: 0.3rem;
         gap: 0.5rem;
     }
-    .download-cv-wrapper {
-        margin-bottom: 0.3rem;
-    }
     .btn-cv {
-        font-size: 0.7rem;
-        padding: 0.3rem 0.6rem;
+        height: 26px;
+        font-size: 0.65rem;
+        padding: 0.2rem 0.5rem;
+        gap: 0.25rem;
+    }
+    .btn-cv svg {
+        width: 12px;
+        height: 12px;
     }
     .icon-link {
         width: 28px;
@@ -1161,6 +1203,12 @@ footer {
     }
     .proj-badge {
         padding: 0.4rem;
+        gap: 0.4rem;
+    }
+    .proj-logo {
+        width: 32px;
+        height: 32px;
+        margin: -4px;
     }
     .proj-badge p {
         font-size: 0.75rem;

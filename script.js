@@ -419,6 +419,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     <h2>Projects</h2>
     <div class="item">
+        <strong>TripSplit <span class="badge">Web App</span></strong>
+        <span class="sub">Collaborative group expense tracker with smart debt minimization and real-time balance calculations.</span>
+        <a href="https://tripsplit.aastikz.me">tripsplit.aastikz.me</a>
+    </div>
+    <div class="item">
         <strong>Neo Page <span class="badge">Browser Extension</span></strong>
         <span class="sub">A minimal, distraction-free new tab page browser extension.</span>
         <a href="https://neopage.aastikz.me">neopage.aastikz.me</a>
