@@ -943,8 +943,7 @@ footer {
     .col-avatar {
         order: 1;
         flex: 0 0 auto;
-        height: 35vh;
-        height: 35dvh;
+        height: clamp(18vh, 28dvh, 35dvh);
         width: 100%;
         padding: 0;
         overflow: hidden;
@@ -978,243 +977,128 @@ footer {
         height: auto;
         min-height: 0;
         width: 100%;
-        padding: 0 6% 2rem;
+        padding: 0 6% clamp(1rem, 2.5vh, 2rem);
         margin-top: -3rem;
         align-items: center;
         text-align: center;
-        overflow: hidden;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
         box-sizing: border-box;
         position: relative;
         z-index: 2;
-        justify-content: center;
+        justify-content: flex-start;
     }
+
+    /* — Typography & Socials — */
     .terminal-container {
-        font-size: 2rem;
-        margin-bottom: 0.6rem;
+        font-size: clamp(1.1rem, 4.5vw, 2rem);
+        margin-bottom: clamp(0.2rem, 0.8vh, 0.6rem);
     }
     .socials {
-        margin-bottom: 0.8rem;
+        margin-bottom: clamp(0.3rem, 1vh, 0.8rem);
     }
     .icon-link {
-        width: 36px;
-        height: 36px;
+        width: clamp(26px, 4.5vw, 36px);
+        height: clamp(26px, 4.5vw, 36px);
     }
     .icon-link svg {
-        width: 24px;
-        height: 24px;
+        width: clamp(16px, 3vw, 24px);
+        height: clamp(16px, 3vw, 24px);
+    }
+    .btn-cv {
+        height: clamp(24px, 4vw, 32px);
+        font-size: clamp(0.6rem, 2vw, 0.75rem);
+        padding: clamp(0.2rem, 0.5vh, 0.35rem) clamp(0.5rem, 2vw, 0.8rem);
+        gap: clamp(0.2rem, 0.5vw, 0.4rem);
+    }
+    .btn-cv svg {
+        width: clamp(10px, 2vw, 16px);
+        height: clamp(10px, 2vw, 16px);
+    }
+
+    /* — Section layout — */
+    .section-heading {
+        text-align: center;
+        font-size: clamp(0.75rem, 2.5vw, 1rem);
+        margin-bottom: clamp(0.15rem, 0.5vh, 0.4rem);
     }
     .experience-section, .education-section {
-        margin-bottom: 0.6rem;
+        margin-bottom: clamp(0.25rem, 0.8vh, 0.6rem);
     }
     .projects-section {
         margin-bottom: 0;
-        text-align: center;
     }
     .exp-header, .edu-header, .proj-header {
-        margin-bottom: 0.3rem;
-    }
-    .section-heading {
-        text-align: center;
-        font-size: 1rem;
+        margin-bottom: clamp(0.15rem, 0.4vh, 0.3rem);
     }
     .edu-slider, .exp-slider, .proj-slider {
-        padding-bottom: 10px;
+        padding-bottom: clamp(6px, 1.2vh, 10px);
     }
     .edu-nav-arrows,
     .exp-nav-arrows,
     .proj-nav-arrows {
         display: none;
     }
+
+    /* — Cards — */
     .exp-badge, .edu-badge {
-        padding: 0.7rem;
-        gap: 0.8rem;
+        padding: clamp(0.3rem, 0.8vh, 0.7rem);
+        gap: clamp(0.4rem, 1.5vw, 0.8rem);
     }
     .proj-badge {
-        padding: 0.7rem;
+        padding: clamp(0.3rem, 0.8vh, 0.6rem);
+        gap: clamp(0.4rem, 1.5vw, 0.6rem);
     }
     .exp-logo, .edu-logo {
-        width: 38px;
-        height: 38px;
+        width: clamp(24px, 5vw, 38px);
+        height: clamp(24px, 5vw, 38px);
     }
     .proj-logo {
-        width: 48px;
-        height: 48px;
-        margin: -5px;
+        width: clamp(30px, 6vw, 42px);
+        height: clamp(30px, 6vw, 42px);
+        margin: clamp(-3px, -0.5vw, -4px);
+        align-self: flex-start;
     }
     .edu-info strong, .exp-info strong {
-        font-size: 1rem;
+        font-size: clamp(0.75rem, 2.5vw, 1rem);
     }
     .edu-info span, .exp-info span {
-        font-size: 0.85rem;
+        font-size: clamp(0.65rem, 2.2vw, 0.85rem);
     }
     .edu-info .edu-date, .exp-info .exp-date {
-        font-size: 0.75rem;
+        font-size: clamp(0.6rem, 2vw, 0.75rem);
     }
+
+    /* — Project card — */
     .project-header {
-        justify-content: center;
-        margin-bottom: 0.2rem;
+        margin-bottom: 0.1rem;
     }
     .project-header strong {
-        font-size: 1rem;
+        font-size: clamp(0.8rem, 2.5vw, 1rem);
     }
     .proj-badge p {
-        margin-bottom: 0.4rem;
-        font-size: 0.85rem;
+        margin-bottom: clamp(0.15rem, 0.4vh, 0.3rem);
+        font-size: clamp(0.7rem, 2.2vw, 0.85rem);
     }
     .proj-info .btn {
         align-self: center;
-        padding: 0.45rem 0.9rem;
-        font-size: 0.85rem;
+        padding: clamp(0.25rem, 0.5vh, 0.45rem) clamp(0.6rem, 2vw, 0.9rem);
+        font-size: clamp(0.7rem, 2.2vw, 0.85rem);
     }
-    .btn-cv {
-        height: 32px;
-        font-size: 0.75rem;
-        padding: 0.35rem 0.8rem;
-    }
+
+    /* — Footer — */
     footer {
         position: fixed;
         bottom: 0;
         left: 0;
         width: 100%;
         text-align: center;
-        padding: 0.2rem 0;
-        font-size: 0.55rem;
-        color: #aaa;
-        background: transparent;
+        padding: 0.15rem 0;
+        font-size: 0.5rem;
+        color: #bbb;
+        background: linear-gradient(to bottom, transparent, #fcfcfc 40%);
         z-index: 10;
-    }
-}
-
-
-
-
-@media (max-width: 900px) and (max-height: 700px) {
-    .col-avatar {
-        height: 28vh;
-        height: 28dvh;
-    }
-    .col-info {
-        padding: 0.2rem 4% 1.5rem;
-    }
-    .terminal-container {
-        font-size: 1.4rem;
-        margin-bottom: 0.3rem;
-    }
-    .socials {
-        margin-bottom: 0.4rem;
-    }
-    .education-section {
-        margin-bottom: 0.4rem;
-    }
-    .edu-header {
-        margin-bottom: 0.4rem;
-    }
-    .edu-slider {
-        padding-bottom: 8px;
-    }
-    .edu-badge {
-        padding: 0.4rem;
-    }
-    .section-heading {
-        font-size: 0.85rem;
-        margin-bottom: 0.3rem;
-    }
-    .experience-section {
-        margin-bottom: 0.4rem;
-    }
-    .exp-header {
-        margin-bottom: 0.4rem;
-    }
-    .exp-slider {
-        padding-bottom: 8px;
-    }
-    .exp-badge {
-        padding: 0.4rem;
-    }
-    .proj-badge p {
-        margin-bottom: 0.2rem;
-    }
-}
-
-@media (max-width: 900px) and (max-height: 550px) {
-    .col-avatar {
-        height: 22vh;
-        height: 22dvh;
-    }
-    .terminal-container {
-        font-size: 1.2rem;
-        margin-bottom: 0.2rem;
-    }
-    .socials {
-        margin-bottom: 0.3rem;
-        gap: 0.5rem;
-    }
-    .btn-cv {
-        height: 26px;
-        font-size: 0.65rem;
-        padding: 0.2rem 0.5rem;
-        gap: 0.25rem;
-    }
-    .btn-cv svg {
-        width: 12px;
-        height: 12px;
-    }
-    .icon-link {
-        width: 28px;
-        height: 28px;
-    }
-    .icon-link svg {
-        width: 18px;
-        height: 18px;
-    }
-    .education-section {
-        margin-bottom: 0.3rem;
-    }
-    .edu-badge {
-        padding: 0.3rem;
-        gap: 0.4rem;
-    }
-    .edu-logo {
-        width: 24px;
-        height: 24px;
-    }
-    .edu-info strong {
-        font-size: 0.75rem;
-    }
-    .edu-info span {
-        font-size: 0.65rem;
-    }
-    .experience-section {
-        margin-bottom: 0.3rem;
-    }
-    .exp-badge {
-        padding: 0.3rem;
-        gap: 0.4rem;
-    }
-    .exp-logo {
-        width: 24px;
-        height: 24px;
-    }
-    .exp-info strong {
-        font-size: 0.75rem;
-    }
-    .exp-info span {
-        font-size: 0.65rem;
-    }
-    .proj-badge {
-        padding: 0.4rem;
-        gap: 0.4rem;
-    }
-    .proj-logo {
-        width: 32px;
-        height: 32px;
-        margin: -4px;
-    }
-    .proj-badge p {
-        font-size: 0.75rem;
-    }
-    .btn {
-        padding: 0.3rem 0.6rem;
-        font-size: 0.75rem;
+        pointer-events: none;
     }
 }
