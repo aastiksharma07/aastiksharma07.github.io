@@ -930,15 +930,17 @@ footer {
 
 @media (max-width: 900px) {
     body {
-        height: 100vh;
-        height: 100dvh;
-        overflow: hidden;
+        min-height: 100vh;
+        min-height: 100dvh;
+        height: auto;
+        overflow-x: hidden;
     }
     .main-wrapper {
         flex-direction: column;
-        height: 100vh;
-        height: 100dvh;
-        overflow: hidden;
+        min-height: 100vh;
+        min-height: 100dvh;
+        height: auto;
+        overflow: visible;
     }
     .col-avatar {
         order: 1;
@@ -973,21 +975,19 @@ footer {
     }
     .col-info {
         order: 2;
-        flex: 1 1 auto;
+        flex: 0 1 auto;
         height: auto;
-        min-height: 0;
         width: 100%;
-        padding: 0 6% clamp(1rem, 2.5vh, 2rem);
+        padding: 0 6% clamp(1.5rem, 3.5vh, 2.5rem);
         margin-top: -3rem;
         align-items: center;
         text-align: center;
-        overflow-y: auto;
-        overflow-x: hidden;
-        -webkit-overflow-scrolling: touch;
         box-sizing: border-box;
         position: relative;
         z-index: 2;
-        justify-content: flex-start;
+    }
+    .col-info::-webkit-scrollbar {
+        display: none;
     }
 
     /* — Typography & Socials — */
@@ -1089,16 +1089,9 @@ footer {
 
     /* — Footer — */
     footer {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100%;
         text-align: center;
-        padding: 0.15rem 0;
+        padding: clamp(0.3rem, 1vh, 0.5rem) 0;
         font-size: 0.5rem;
         color: #bbb;
-        background: linear-gradient(to bottom, transparent, #fcfcfc 40%);
-        z-index: 10;
-        pointer-events: none;
     }
 }
