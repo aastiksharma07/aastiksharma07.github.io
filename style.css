@@ -634,6 +634,308 @@ body {
     opacity: 1;
 }
 
+/* "All" button — hidden, appears on section hover */
+.all-btn {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #999;
+    background: none;
+    border: 1.5px solid transparent;
+    border-radius: 6px;
+    padding: 0.2rem 0.7rem;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateX(6px);
+    transition: opacity 0.3s ease, transform 0.3s ease, color 0.25s ease, border-color 0.25s ease;
+    pointer-events: none;
+}
+
+.education-section:hover .all-btn,
+.experience-section:hover .all-btn,
+.projects-section:hover .all-btn {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.all-btn:hover {
+    color: #1a1a1a;
+    border-color: #1a1a1a;
+}
+
+/* Back button for expanded view */
+.back-btn {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #1a1a1a;
+    background: none;
+    border: 1.5px solid #1a1a1a;
+    border-radius: 6px;
+    padding: 0.2rem 0.7rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.3s ease;
+}
+
+.back-btn::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background-color: #1a1a1a;
+    z-index: -1;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(-110%);
+}
+
+.back-btn:hover {
+    color: #fcfcfc;
+}
+
+.back-btn:hover::before {
+    transform: translateX(0);
+}
+
+.back-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* Section expand/collapse — pop-out animation */
+.education-section,
+.experience-section,
+.projects-section {
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    transform-origin: center top;
+    overflow: visible;
+}
+
+.section-pop-out {
+    animation: popOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    pointer-events: none !important;
+}
+
+@keyframes popOut {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.92);
+        max-height: 0;
+        margin-bottom: 0;
+        overflow: hidden;
+    }
+}
+
+.section-hidden {
+    display: none !important;
+}
+
+/* ── Expanded in-place list view ── */
+.expanded-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 480px;
+    animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.93);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Back + heading inline */
+.expanded-list-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.2rem;
+}
+
+.expanded-list-header .section-heading {
+    margin-bottom: 0;
+}
+
+/* ── Column mode: cards shown vertically (for ≤3 items) ── */
+.expanded-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.expanded-column .expanded-card {
+    animation: unstackCard 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.expanded-column .expanded-card:nth-child(1) { animation-delay: 0.05s; }
+.expanded-column .expanded-card:nth-child(2) { animation-delay: 0.12s; }
+.expanded-column .expanded-card:nth-child(3) { animation-delay: 0.19s; }
+.expanded-column .expanded-card:nth-child(4) { animation-delay: 0.26s; }
+
+@keyframes unstackCard {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ── Paginated mode: multi-card pages with < > (for >3 items) ── */
+.expanded-cards-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.expanded-cards-track {
+    display: flex;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+}
+
+/* Each page is a column of cards */
+.expanded-page {
+    flex: 0 0 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.expanded-page .expanded-card {
+    animation: unstackCard 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.expanded-page .expanded-card:nth-child(1) { animation-delay: 0.05s; }
+.expanded-page .expanded-card:nth-child(2) { animation-delay: 0.12s; }
+.expanded-page .expanded-card:nth-child(3) { animation-delay: 0.19s; }
+.expanded-page .expanded-card:nth-child(4) { animation-delay: 0.26s; }
+
+/* Cards inside expanded view — shared base */
+.expanded-card.edu-badge,
+.expanded-card.exp-badge,
+.expanded-card.proj-badge {
+    position: relative;
+    grid-column: auto;
+    grid-row: auto;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: auto;
+    transform: none;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.07);
+}
+
+.expanded-card.edu-badge:hover,
+.expanded-card.exp-badge:hover,
+.expanded-card.proj-badge:hover {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* Pagination nav row */
+.expanded-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 0.3rem;
+}
+
+.expanded-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #1a1a1a;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #1a1a1a;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.3s ease;
+    padding: 0;
+}
+
+.expanded-nav-btn::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background-color: #1a1a1a;
+    z-index: -1;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(110%);
+}
+
+.expanded-nav-btn:hover {
+    color: #fcfcfc;
+}
+
+.expanded-nav-btn:hover::before {
+    transform: translateX(0);
+}
+
+.expanded-nav-btn.prev-btn::before {
+    transform: translateX(-110%);
+}
+
+.expanded-nav-btn.prev-btn:hover::before {
+    transform: translateX(0);
+}
+
+.expanded-nav-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+    pointer-events: none;
+}
+
+.expanded-page-indicator {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.75rem;
+    color: #888;
+    letter-spacing: 0.05em;
+    min-width: 3rem;
+    text-align: center;
+}
+
+/* Collapse back — pop-out the expanded view */
+.expanded-list.collapsing {
+    animation: popOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Sections restoring — pop-in */
+.section-restoring {
+    animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 footer {
     position: absolute;
     bottom: 20px;
@@ -641,6 +943,7 @@ footer {
     text-align: center;
     font-size: 0.8rem;
     color: #666;
+    z-index: 10;
 }
 
 /* Force light theme — prevent dark mode override */
@@ -1045,7 +1348,8 @@ footer {
     }
     .edu-nav-arrows,
     .exp-nav-arrows,
-    .proj-nav-arrows {
+    .proj-nav-arrows,
+    .all-btn {
         display: none;
     }
 

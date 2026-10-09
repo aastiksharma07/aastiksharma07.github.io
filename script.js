@@ -284,6 +284,184 @@ document.addEventListener('DOMContentLoaded', () => {
     initSlider('.edu-slider', '.edu-badge', 'edu-arrow-up', 'edu-arrow-down');
     initSlider('.exp-slider', '.exp-badge', 'exp-arrow-up', 'exp-arrow-down');
     initSlider('.proj-slider', '.proj-badge', 'proj-arrow-up', 'proj-arrow-down');
+
+    // ── "All" button: expand a section in-place, hide the other two ──
+    const sectionMap = {
+        education: {
+            el: document.querySelector('.education-section'),
+            badge: '.edu-badge',
+            heading: 'Education',
+        },
+        experience: {
+            el: document.querySelector('.experience-section'),
+            badge: '.exp-badge',
+            heading: 'Experience',
+        },
+        projects: {
+            el: document.querySelector('.projects-section'),
+            badge: '.proj-badge',
+            heading: 'Projects',
+        },
+    };
+
+    let expandedView = null;
+
+    document.querySelectorAll('.all-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            expandSection(btn.dataset.section);
+        });
+    });
+
+    function expandSection(key) {
+        const active = sectionMap[key];
+        if (!active || expandedView) return;
+
+        // Pop-out all three sections
+        Object.values(sectionMap).forEach(v => {
+            v.el.classList.add('section-pop-out');
+        });
+
+        // After pop-out animation, hide and show expanded
+        setTimeout(() => {
+            Object.values(sectionMap).forEach(v => {
+                v.el.classList.add('section-hidden');
+            });
+            buildExpandedView(key, active);
+        }, 300);
+    }
+
+    function buildExpandedView(key, config) {
+        const container = document.createElement('div');
+        container.className = 'expanded-list';
+        container.id = 'expanded-list-view';
+
+        // Inline header: ← Back | HEADING
+        const headerRow = document.createElement('div');
+        headerRow.className = 'expanded-list-header';
+
+        const backBtn = document.createElement('button');
+        backBtn.className = 'back-btn';
+        backBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>Back`;
+        backBtn.addEventListener('click', () => collapseBack());
+
+        const heading = document.createElement('h2');
+        heading.className = 'section-heading';
+        heading.textContent = config.heading;
+
+        headerRow.appendChild(backBtn);
+        headerRow.appendChild(heading);
+        container.appendChild(headerRow);
+
+        // Clone cards
+        const origBadges = Array.from(document.querySelectorAll(config.badge));
+        const cards = origBadges.map(badge => {
+            const clone = badge.cloneNode(true);
+            clone.classList.remove('active', 'stack-1', 'stack-2');
+            clone.classList.add('expanded-card');
+            return clone;
+        });
+
+        const totalCards = cards.length;
+        const CARDS_PER_PAGE = 3;
+
+        if (totalCards <= CARDS_PER_PAGE) {
+            // ── Column mode: show all cards vertically ──
+            const column = document.createElement('div');
+            column.className = 'expanded-column';
+            cards.forEach(c => column.appendChild(c));
+            container.appendChild(column);
+        } else {
+            // ── Paginated mode: pages of CARDS_PER_PAGE with < > ──
+            const totalPages = Math.ceil(totalCards / CARDS_PER_PAGE);
+
+            const viewport = document.createElement('div');
+            viewport.className = 'expanded-cards-viewport';
+
+            const track = document.createElement('div');
+            track.className = 'expanded-cards-track';
+
+            // Build pages
+            for (let p = 0; p < totalPages; p++) {
+                const page = document.createElement('div');
+                page.className = 'expanded-page';
+                const start = p * CARDS_PER_PAGE;
+                const end = Math.min(start + CARDS_PER_PAGE, totalCards);
+                for (let i = start; i < end; i++) {
+                    page.appendChild(cards[i]);
+                }
+                track.appendChild(page);
+            }
+
+            viewport.appendChild(track);
+            container.appendChild(viewport);
+
+            let currentPage = 0;
+
+            const nav = document.createElement('div');
+            nav.className = 'expanded-nav';
+
+            const prevBtn = document.createElement('button');
+            prevBtn.className = 'expanded-nav-btn prev-btn';
+            prevBtn.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>`;
+
+            const indicator = document.createElement('span');
+            indicator.className = 'expanded-page-indicator';
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'expanded-nav-btn next-btn';
+            nextBtn.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>`;
+
+            function updateNav() {
+                track.style.transform = `translateX(-${currentPage * 100}%)`;
+                indicator.textContent = `${currentPage + 1} / ${totalPages}`;
+                prevBtn.disabled = currentPage === 0;
+                nextBtn.disabled = currentPage === totalPages - 1;
+            }
+
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 0) { currentPage--; updateNav(); }
+            });
+            nextBtn.addEventListener('click', () => {
+                if (currentPage < totalPages - 1) { currentPage++; updateNav(); }
+            });
+
+            nav.appendChild(prevBtn);
+            nav.appendChild(indicator);
+            nav.appendChild(nextBtn);
+            container.appendChild(nav);
+            updateNav();
+        }
+
+        // Insert in-place (before the education section)
+        const firstSection = sectionMap.education.el;
+        firstSection.parentNode.insertBefore(container, firstSection);
+        expandedView = container;
+    }
+
+    function collapseBack() {
+        if (!expandedView) return;
+
+        // Pop-out the expanded view
+        expandedView.classList.add('collapsing');
+
+        setTimeout(() => {
+            expandedView.remove();
+            expandedView = null;
+
+            // Restore and pop-in all sections
+            Object.values(sectionMap).forEach(v => {
+                v.el.classList.remove('section-hidden', 'section-pop-out');
+                v.el.classList.add('section-restoring');
+            });
+
+            // Clean up restoring class after animation
+            setTimeout(() => {
+                Object.values(sectionMap).forEach(v => {
+                    v.el.classList.remove('section-restoring');
+                });
+            }, 350);
+        }, 300);
+    }
 });
 
 // CV Download
@@ -432,6 +610,16 @@ document.addEventListener('DOMContentLoaded', () => {
         <strong>Techish Blog <span class="badge">Web</span></strong>
         <span class="sub">A tech news blog page.</span>
         <a href="https://techish.aastikz.me">techish.aastikz.me</a>
+    </div>
+    <div class="item">
+        <strong>Saheli Fashion <span class="badge">E-Store</span></strong>
+        <span class="sub">An online e-store for a small-batch Indian ethnic wear fashion brand.</span>
+        <a href="https://saheliii.com">saheliii.com</a>
+    </div>
+    <div class="item">
+        <strong>HerVent <span class="badge">Platform</span></strong>
+        <span class="sub">An anonymous peer support platform for girls — vent freely, be heard, no judgement.</span>
+        <a href="https://hervent.in">hervent.in</a>
     </div>
 </body>
 </html>`;
