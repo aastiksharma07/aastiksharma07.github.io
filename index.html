@@ -3,255 +3,307 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light only">
-    <title>Aastik Sharma</title>
+    <meta name="description" content="Aastik Sharma — building practical web apps, browser extensions and tools.">
+    <title>Aastik Sharma · Developer &amp; Builder</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
+    <script>
+        if (new URLSearchParams(location.search).get('view') === 'resume') {
+            document.documentElement.classList.add('resume-view');
+        }
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <canvas id="intro-canvas"></canvas>
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
 
     <main id="portfolio" class="main-wrapper">
 
         <div class="col-avatar">
-            <img src="./my_avatar.PNG" alt="Aastik Sharma" id="avatar-img">
+            <img src="assets/avatar.webp" alt="Illustrated portrait of Aastik Sharma" id="avatar-img"
+                width="1149" height="1368" fetchpriority="high" decoding="async">
         </div>
 
         <div class="col-info">
-            <div class="terminal-container">
-                Aastik Sharma<span class="cursor"></span>
-            </div>
+            <header class="profile-header">
+                <h1 class="terminal-container">Aastik Sharma<span class="cursor" aria-hidden="true"></span></h1>
 
-            <div class="socials">
-                <a href="#" id="download-cv-btn" class="btn btn-cv" aria-label="Resume">
-                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                        <line x1="16" y1="17" x2="8" y2="17"></line>
-                        <polyline points="10 9 9 9 8 9"></polyline>
-                    </svg>
-                    Resume
-                </a>
-                <a href="mailto:hello@aastikz.me" class="icon-link" aria-label="Mail">
-                    <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                        <polyline points="22,6 12,13 2,6"></polyline>
-                    </svg>
-                </a>
-                <a href="https://in.linkedin.com/in/aastiksharma07" target="_blank" rel="noopener" class="icon-link"
-                    aria-label="LinkedIn">
-                    <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                        <rect x="2" y="9" width="4" height="12"></rect>
-                        <circle cx="4" cy="4" r="2"></circle>
-                    </svg>
-                </a>
-                <a href="https://x.com/aastiksharma07" target="_blank" rel="noopener" class="icon-link"
-                    aria-label="X (Twitter)">
-                    <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <polygon
-                            points="14.439 10.374 22 2 19.5 2 13.064 9.077 7.771 2 2 2 10.334 13.195 2 22 4.5 22 11.616 14.174 17.5 22 23.279 22">
-                        </polygon>
-                    </svg>
-                </a>
-                <a href="https://github.com/aastiksharma07" target="_blank" rel="noopener" class="icon-link"
-                    aria-label="GitHub">
-                    <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path
-                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                        </path>
-                    </svg>
-                </a>
-            </div>
+                <div class="socials">
+                    <a href="index.html?view=resume" id="resume-link" class="btn btn-cv" target="_blank" rel="noopener"
+                        aria-label="View résumé (opens in a new tab)">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        Resume
+                    </a>
+                    <a href="mailto:hello@aastikz.me" class="icon-link" aria-label="Mail">
+                        <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </a>
+                    <a href="https://in.linkedin.com/in/aastiksharma07" target="_blank" rel="noopener" class="icon-link"
+                        aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                    <a href="https://x.com/aastiksharma07" target="_blank" rel="noopener" class="icon-link"
+                        aria-label="X (Twitter)">
+                        <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polygon
+                                points="14.439 10.374 22 2 19.5 2 13.064 9.077 7.771 2 2 2 10.334 13.195 2 22 4.5 22 11.616 14.174 17.5 22 23.279 22">
+                            </polygon>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/aastiksharma07" target="_blank" rel="noopener" class="icon-link"
+                        aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
 
-            <div class="education-section">
-                <div class="edu-header">
-                    <h2 class="section-heading">Education</h2>
-                    <button class="all-btn" data-section="education" aria-label="Show all education">All</button>
-                </div>
-                <div class="edu-slider-wrapper">
-                    <div class="edu-slider">
-                        <div class="edu-badge">
-                            <img src="https://upload.wikimedia.org/wikipedia/en/a/a5/University_of_Rajasthan_logo.png"
-                                alt="University of Rajasthan" class="edu-logo">
-                            <div class="edu-info">
-                                <strong>University of Rajasthan</strong>
-                                <span>Bachelor of Computer Application (BCA)</span>
-                                <span class="edu-date">August 2024 - May 2027</span>
-                            </div>
-                        </div>
-                        <div class="edu-badge active">
-                            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d3/BITS_Pilani-Logo.svg/1280px-BITS_Pilani-Logo.svg.png"
-                                alt="BITS Pilani" class="edu-logo">
-                            <div class="edu-info">
-                                <strong>BITS Pilani</strong>
-                                <span>BSc Computer Science</span>
-                                <span class="edu-date">September 2025 - 2028</span>
-                            </div>
-                        </div>
-                        <div class="edu-badge">
-                            <img src="https://upload.wikimedia.org/wikipedia/en/a/a6/CISCE_logo.png" alt="CISCE"
-                                class="edu-logo">
-                            <div class="edu-info">
-                                <strong>ISC (12th)</strong>
-                                <span>CISCE Board</span>
-                                <span class="edu-date">May 2024</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="edu-nav-arrows">
-                        <button class="edu-arrow-btn" id="edu-arrow-up" aria-label="Previous education">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="18 15 12 9 6 15"></polyline>
-                            </svg>
-                        </button>
-                        <button class="edu-arrow-btn" id="edu-arrow-down" aria-label="Next education">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
+            </header>
 
-            <div class="experience-section">
-                <div class="exp-header">
-                    <h2 class="section-heading">Experience</h2>
-                    <button class="all-btn" data-section="experience" aria-label="Show all experience">All</button>
-                </div>
-                <div class="exp-slider-wrapper">
-                    <div class="exp-slider">
-                        <div class="exp-badge active">
-                            <img src="https://media.licdn.com/dms/image/v2/D4D0BAQEH4uS1VA9KHw/company-logo_200_200/B4DZuOOOE5KAAI-/0/1767617654537/trackier_logo?e=2147483647&v=beta&t=5NbKhE_UaVdH3HrfAfTrVlShROggAesqHlhr_8WaO20"
-                                alt="Trackier" class="exp-logo">
-                            <div class="exp-info">
-                                <strong>Trackier</strong>
-                                <span>Intern</span>
-                                <span class="exp-date">Oct 2025 – Oct 2026, Noida <span
-                                        class="badge">Remote</span></span>
+            <div class="cards-stage">
+                <div class="collapsed-view">
+                    <div class="education-section">
+                        <div class="edu-header">
+                            <h2 class="section-heading"><button class="section-toggle" type="button" data-section="education" aria-expanded="false" aria-controls="expanded-list-view">Education</button></h2>
+                            <div class="section-actions">
+                                <button class="all-btn" data-section="education" aria-label="Show all education" aria-expanded="false">All</button>
                             </div>
                         </div>
-                        <div class="exp-badge">
-                            <img src="https://media.licdn.com/dms/image/v2/D560BAQHo72VwEUvdzA/company-logo_200_200/company-logo_200_200/0/1723599545932/emergentx_insights_logo?e=2147483647&v=beta&t=PYB5rNNmz76Xo3c9PuJt1WXtTJwD7LjS5gphoOAfO4k"
-                                alt="EmergentX Labs" class="exp-logo">
-                            <div class="exp-info">
-                                <strong>EmergentX Labs</strong>
-                                <span>Intern</span>
-                                <span class="exp-date">Feb 2025 – May 2025, Hong Kong <span
-                                        class="badge">Remote</span></span>
+                        <div class="edu-slider-wrapper">
+                            <div class="edu-nav-arrows">
+                                <button class="edu-arrow-btn" id="edu-arrow-up" aria-label="Previous education">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="18 15 12 9 6 15"></polyline>
+                                    </svg>
+                                </button>
+                                <button class="edu-arrow-btn" id="edu-arrow-down" aria-label="Next education">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </button>
                             </div>
-                        </div>
-                    </div>
-                    <div class="exp-nav-arrows">
-                        <button class="edu-arrow-btn" id="exp-arrow-up" aria-label="Previous experience">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="18 15 12 9 6 15"></polyline>
-                            </svg>
-                        </button>
-                        <button class="edu-arrow-btn" id="exp-arrow-down" aria-label="Next experience">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
+                            <div class="edu-slider" tabindex="0" role="group" aria-label="Education cards">
+                                <div class="edu-badge">
+                                    <img src="https://upload.wikimedia.org/wikipedia/en/a/a5/University_of_Rajasthan_logo.png"
+                                        alt="University of Rajasthan" class="edu-logo">
+                                    <div class="edu-info">
+                                        <strong>University of Rajasthan</strong>
+                                        <span>Bachelor of Computer Application (BCA)</span>
+                                        <span class="edu-date">August 2024 - May 2027</span>
+                                    </div>
+                                </div>
+                                <div class="edu-badge active">
+                                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d3/BITS_Pilani-Logo.svg/1280px-BITS_Pilani-Logo.svg.png"
+                                        alt="BITS Pilani" class="edu-logo">
+                                    <div class="edu-info">
+                                        <strong>BITS Pilani</strong>
+                                        <span>BSc Computer Science</span>
+                                        <span class="edu-date">September 2025 - 2028</span>
+                                    </div>
+                                </div>
+                                <div class="edu-badge">
+                                    <img src="https://upload.wikimedia.org/wikipedia/en/a/a6/CISCE_logo.png" alt="CISCE"
+                                        class="edu-logo">
+                                    <div class="edu-info">
+                                        <strong>ISC (12th)</strong>
+                                        <span>CISCE Board</span>
+                                        <span class="edu-date">May 2024</span>
+                                    </div>
+                                </div>
+                            </div>
 
-            <div class="projects-section">
-                <div class="proj-header">
-                    <h2 class="section-heading">Projects</h2>
-                    <button class="all-btn" data-section="projects" aria-label="Show all projects">All</button>
-                </div>
-                <div class="proj-slider-wrapper">
-                    <div class="proj-slider">
-                        <div class="proj-badge active">
-                            <img src="https://saheliii.com/favicon.png" alt="Saheli Fashion" class="proj-logo">
-                            <div class="proj-info">
-                                <div class="project-header">
-                                    <strong>Saheli Fashion</strong>
-                                    <span class="badge">E-Store</span>
-                                </div>
-                                <p>An online e-store for a small-batch Indian ethnic wear fashion brand.</p>
-                                <a href="https://saheliii.com" target="_blank" rel="noopener" class="btn">Check it
-                                    out</a>
-                            </div>
-                        </div>
-                        <div class="proj-badge">
-                            <img src="https://hervent.in/favicon.png" alt="HerVent" class="proj-logo">
-                            <div class="proj-info">
-                                <div class="project-header">
-                                    <strong>HerVent</strong>
-                                    <span class="badge">Platform</span>
-                                </div>
-                                <p>An anonymous peer support platform for girls — vent freely, be heard, no judgement.
-                                </p>
-                                <a href="https://hervent.in" target="_blank" rel="noopener" class="btn">Check it out</a>
-                            </div>
-                        </div>
-                        <div class="proj-badge">
-                            <img src="https://tripsplit.aastikz.me/favicon.png" alt="TripSplit" class="proj-logo">
-                            <div class="proj-info">
-                                <div class="project-header">
-                                    <strong>TripSplit</strong>
-                                    <span class="badge">Web App</span>
-                                </div>
-                                <p>Add expenses on a group trip and see who owes whom, without the awkward maths</p>
-                                <a href="https://tripsplit.aastikz.me" target="_blank" rel="noopener" class="btn">Check
-                                    it out</a>
-                            </div>
-                        </div>
-                        <div class="proj-badge">
-                            <img src="https://neopage.aastikz.me/icons/icon.svg" alt="Neo Page" class="proj-logo">
-                            <div class="proj-info">
-                                <div class="project-header">
-                                    <strong>Neo Page</strong>
-                                    <span class="badge">Browser Extension</span>
-                                </div>
-                                <p>A minimal, distraction-free new tab page browser extension.</p>
-                                <a href="https://neopage.aastikz.me" target="_blank" rel="noopener" class="btn">Check it
-                                    out</a>
-                            </div>
-                        </div>
-                        <div class="proj-badge">
-                            <img src="https://techish.aastikz.me/favicon.ico" alt="Techish Blog" class="proj-logo">
-                            <div class="proj-info">
-                                <div class="project-header">
-                                    <strong>Techish Blog</strong>
-                                    <span class="badge">Web</span>
-                                </div>
-                                <p>A tech news blog page. Currently not operational as of April 2025.</p>
-                                <a href="https://techish.aastikz.me" target="_blank" rel="noopener" class="btn">Check it
-                                    out</a>
-                            </div>
                         </div>
                     </div>
-                    <div class="proj-nav-arrows">
-                        <button class="edu-arrow-btn" id="proj-arrow-up" aria-label="Previous project">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="18 15 12 9 6 15"></polyline>
-                            </svg>
-                        </button>
-                        <button class="edu-arrow-btn" id="proj-arrow-down" aria-label="Next project">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </button>
+
+                    <div class="experience-section">
+                        <div class="exp-header">
+                            <h2 class="section-heading"><button class="section-toggle" type="button" data-section="experience" aria-expanded="false" aria-controls="expanded-list-view">Experience</button></h2>
+                            <div class="section-actions">
+                                <button class="all-btn" data-section="experience" aria-label="Show all experience" aria-expanded="false">All</button>
+                            </div>
+                        </div>
+                        <div class="exp-slider-wrapper">
+                            <div class="exp-nav-arrows">
+                                <button class="edu-arrow-btn" id="exp-arrow-up" aria-label="Previous experience">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="18 15 12 9 6 15"></polyline>
+                                    </svg>
+                                </button>
+                                <button class="edu-arrow-btn" id="exp-arrow-down" aria-label="Next experience">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="exp-slider" tabindex="0" role="group" aria-label="Experience cards">
+                                <div class="exp-badge active">
+                                    <img src="https://media.licdn.com/dms/image/v2/D4D0BAQEH4uS1VA9KHw/company-logo_200_200/B4DZuOOOE5KAAI-/0/1767617654537/trackier_logo?e=2147483647&v=beta&t=5NbKhE_UaVdH3HrfAfTrVlShROggAesqHlhr_8WaO20"
+                                        alt="Trackier" class="exp-logo">
+                                    <div class="exp-info">
+                                        <strong>Trackier</strong>
+                                        <span>Intern</span>
+                                        <span class="exp-date">Oct 2025 – Oct 2026, Noida <span
+                                                class="badge">Remote</span></span>
+                                    </div>
+                                </div>
+                                <div class="exp-badge">
+                                    <img src="https://media.licdn.com/dms/image/v2/D560BAQHo72VwEUvdzA/company-logo_200_200/company-logo_200_200/0/1723599545932/emergentx_insights_logo?e=2147483647&v=beta&t=PYB5rNNmz76Xo3c9PuJt1WXtTJwD7LjS5gphoOAfO4k"
+                                        alt="EmergentX Labs" class="exp-logo">
+                                    <div class="exp-info">
+                                        <strong>EmergentX Labs</strong>
+                                        <span>Intern</span>
+                                        <span class="exp-date">Feb 2025 – May 2025, Hong Kong <span
+                                                class="badge">Remote</span></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="projects-section">
+                        <div class="proj-header">
+                            <h2 class="section-heading"><button class="section-toggle" type="button" data-section="projects" aria-expanded="false" aria-controls="expanded-list-view">Projects</button></h2>
+                            <div class="section-actions">
+                                <button class="all-btn" data-section="projects" aria-label="Show all projects" aria-expanded="false">All</button>
+                            </div>
+                        </div>
+                        <div class="proj-slider-wrapper">
+                            <div class="proj-nav-arrows">
+                                <button class="edu-arrow-btn" id="proj-arrow-up" aria-label="Previous project">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="18 15 12 9 6 15"></polyline>
+                                    </svg>
+                                </button>
+                                <button class="edu-arrow-btn" id="proj-arrow-down" aria-label="Next project">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="proj-slider" tabindex="0" role="group" aria-label="Projects cards">
+                                <div class="proj-badge active">
+                                    <button class="project-preview" type="button" data-project="Saheli Fashion" data-url="https://saheliii.com"
+                                        aria-label="Preview Saheli Fashion">
+                                        <img src="assets/project-previews/saheli.webp" alt="Saheli Fashion homepage preview"
+                                            width="1120" height="700" loading="lazy" decoding="async">
+                                        <span class="preview-domain">saheliii.com <span aria-hidden="true">↗</span></span>
+                                    </button>
+                                    <img src="https://saheliii.com/favicon.png" alt="Saheli Fashion" class="proj-logo">
+                                    <div class="proj-info">
+                                        <div class="project-header">
+                                            <strong>Saheli Fashion</strong>
+                                            <span class="badge">E-Store</span>
+                                        </div>
+                                        <p>An online e-store for a small-batch Indian ethnic wear fashion brand.</p>
+                                        <ul class="project-tags" aria-label="Technologies"><li>TypeScript</li><li>React</li><li>Shopify</li></ul>
+                                        <a href="https://saheliii.com" target="_blank" rel="noopener" class="btn">Live demo <span aria-hidden="true">↗</span></a>
+                                    </div>
+                                </div>
+                                <div class="proj-badge">
+                                    <button class="project-preview" type="button" data-project="HerVent" data-url="https://hervent.in"
+                                        aria-label="Preview HerVent">
+                                        <img src="assets/project-previews/hervent.webp" alt="HerVent homepage preview"
+                                            width="1120" height="700" loading="lazy" decoding="async">
+                                        <span class="preview-domain">hervent.in <span aria-hidden="true">↗</span></span>
+                                    </button>
+                                    <img src="https://hervent.in/favicon.png" alt="HerVent" class="proj-logo">
+                                    <div class="proj-info">
+                                        <div class="project-header">
+                                            <strong>HerVent</strong>
+                                            <span class="badge">Platform</span>
+                                        </div>
+                                        <p>An anonymous peer support platform for girls — vent freely, be heard, no judgement.
+                                        </p>
+                                        <ul class="project-tags" aria-label="Technologies"><li>React</li><li>Supabase</li><li>Drizzle</li></ul>
+                                        <a href="https://hervent.in" target="_blank" rel="noopener" class="btn">Live demo <span aria-hidden="true">↗</span></a>
+                                    </div>
+                                </div>
+                                <div class="proj-badge">
+                                    <button class="project-preview" type="button" data-project="TripSplit" data-url="https://tripsplit.aastikz.me"
+                                        aria-label="Preview TripSplit">
+                                        <img src="assets/project-previews/tripsplit.webp" alt="TripSplit homepage preview"
+                                            width="1120" height="700" loading="lazy" decoding="async">
+                                        <span class="preview-domain">tripsplit.aastikz.me <span aria-hidden="true">↗</span></span>
+                                    </button>
+                                    <img src="https://tripsplit.aastikz.me/favicon.png" alt="TripSplit" class="proj-logo">
+                                    <div class="proj-info">
+                                        <div class="project-header">
+                                            <strong>TripSplit</strong>
+                                            <span class="badge">Web App</span>
+                                        </div>
+                                        <p>Add expenses on a group trip and see who owes whom, without the awkward maths</p>
+                                        <ul class="project-tags" aria-label="Technologies"><li>TypeScript</li><li>React</li><li>Supabase</li></ul>
+                                        <a href="https://tripsplit.aastikz.me" target="_blank" rel="noopener" class="btn">Live demo <span aria-hidden="true">↗</span></a>
+                                    </div>
+                                </div>
+                                <div class="proj-badge">
+                                    <button class="project-preview" type="button" data-project="Neo Page" data-url="https://neopage.aastikz.me"
+                                        aria-label="Preview Neo Page">
+                                        <img src="assets/project-previews/neopage.webp" alt="Neo Page homepage preview"
+                                            width="1120" height="700" loading="lazy" decoding="async">
+                                        <span class="preview-domain">neopage.aastikz.me <span aria-hidden="true">↗</span></span>
+                                    </button>
+                                    <img src="https://neopage.aastikz.me/icons/icon.svg" alt="Neo Page" class="proj-logo">
+                                    <div class="proj-info">
+                                        <div class="project-header">
+                                            <strong>Neo Page</strong>
+                                            <span class="badge">Browser Extension</span>
+                                        </div>
+                                        <p>A minimal, distraction-free new tab page browser extension.</p>
+                                        <ul class="project-tags" aria-label="Technologies"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+                                        <a href="https://neopage.aastikz.me" target="_blank" rel="noopener" class="btn">View extension <span aria-hidden="true">↗</span></a>
+                                    </div>
+                                </div>
+                                <div class="proj-badge">
+                                    <div class="project-preview archived-preview" aria-label="Archived project">
+                                        <span class="archive-mark" aria-hidden="true">↳</span>
+                                        <span>Archived project</span>
+                                        <span class="preview-domain">April 2025</span>
+                                    </div>
+                                    <img src="https://techish.aastikz.me/favicon.ico" alt="Techish Blog" class="proj-logo">
+                                    <div class="proj-info">
+                                        <div class="project-header">
+                                            <strong>Techish Blog</strong>
+                                            <span class="badge">Web</span>
+                                        </div>
+                                        <p>A tech news blog page. Currently not operational as of April 2025.</p>
+                                        <ul class="project-tags" aria-label="Technologies"><li>Blogger</li><li>Custom domain</li></ul>
+                                        <span class="project-state">Archived · April 2025</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
                     </div>
                 </div>
             </div>
@@ -262,6 +314,30 @@
     <footer>
         <p>© 2026 aastikz.me</p>
     </footer>
+
+    <dialog class="preview-dialog" aria-labelledby="preview-title">
+        <div class="preview-dialog-header">
+            <h2 id="preview-title"></h2>
+            <button class="preview-close" type="button" aria-label="Close preview" autofocus>×</button>
+        </div>
+        <img class="preview-full-image" alt="">
+        <p class="preview-archive" hidden></p>
+        <div class="preview-dialog-footer">
+            <span class="preview-dialog-domain"></span>
+            <a class="btn preview-live-link" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+        </div>
+    </dialog>
+
+    <div id="resume-view" hidden>
+        <nav class="viewer-toolbar" aria-label="Résumé actions">
+            <a href="index.html">← Portfolio</a>
+            <button class="print-btn" id="print-resume" type="button" disabled>Print / Save as PDF</button>
+        </nav>
+        <main class="page" id="resume" contenteditable="false" aria-busy="true">
+            <p class="loading-state" role="status">Loading résumé…</p>
+            <noscript><p>Enable JavaScript to view the résumé.</p></noscript>
+        </main>
+    </div>
 
     <script src="script.js"></script>
 </body>
